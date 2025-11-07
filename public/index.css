@@ -1,0 +1,318 @@
+body, html {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Open Sans', sans-serif;
+    background: #f1fff0;
+}
+
+.container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 24px; /* đều cho 4 cạnh thay vì chỉ top/left */
+    box-sizing: border-box;
+    gap: 24px; /* khoảng cách đều giữa các panel */
+}
+
+.left-panel,
+.center-panel,
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* khoảng cách giữa các box trong panel */
+    height: 100%;
+}
+
+/* === Center panel === */
+.center-panel {
+    flex: 1;
+    align-items: center;
+}
+
+/* === Hourly Section === */
+.hourly-section {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    padding: 24px 20px;
+}
+
+.hourly-section h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 20px;
+    color: #3b9e8c;
+}
+
+.hourly-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+}
+
+.hourly-item {
+    min-width: 80px;
+    background: #f7fafd;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    flex-shrink: 0;
+}
+.hourly-item img {
+    width: 40px;
+    height: 40px;
+}
+
+/* === Right panel === */
+.weekly-section {
+    width: 100%;
+    max-width: 340px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    padding: 24px 20px;
+}
+
+.weekly-section h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 20px;
+    color: #3b9e8c;
+}
+
+.weekly-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.weekly-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f7fafd;
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+.weekly-item img {
+    width: 40px;
+    height: 40px;
+}
+
+/* === Left panel === */
+.main-section {
+    width: 340px;
+    background: #327975;
+    border-radius: 16px;
+    padding: 24px 20px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.search-icon {
+    margin-right: 10px;
+    color: #f1fff0;
+    font-size: 20px;
+}
+
+#search-input {
+    width: 220px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ACB6E5;
+    font-size: 16px;
+    outline: none;
+}
+
+.info-wrapper {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.city-name {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #f1fff0;
+}
+
+.weather-state {
+    font-size: 16px;
+    color: #f1fff0;
+    margin-bottom: 8px;
+}
+
+.weather-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #327975;
+}
+
+.weather-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 0px;
+}
+
+.temperature {
+    font-size: 32px;
+    font-weight: 700;
+    color: #f1fff0;
+    margin-bottom: 0;
+}
+
+.additional-section {
+    width: 340px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    padding: 20px 18px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.item {
+    width: 48%;
+    background: #f7fafd;
+    border-radius: 8px;
+    padding: 10px 8px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.label {
+    font-size: 14px;
+    color: #000000;
+    margin-bottom: 4px;
+}
+
+.value {
+    font-size: 16px;
+    font-weight: 600;
+    color: #000000;
+}
+
+/* === Responsive === */
+@media (max-width: 1100px) {
+    .container {
+        flex-direction: column;
+        padding: 16px;
+        gap: 16px;
+    }
+    .center-panel, .right-panel, .left-panel {
+        width: 100%;
+        align-items: stretch;
+    }
+    .hourly-section, .weekly-section, .main-section, .additional-section {
+        width: 100%;
+        max-width: none;
+    }
+}
+/* === CHATBOT WIDGET === */
+#floating-chat {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-family: 'Open Sans', sans-serif;
+  z-index: 9999;
+}
+
+#chat-toggle {
+  background: #327975;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#chat-window {
+  width: 300px;
+  height: 400px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+#chat-header {
+  background: #327975;
+  color: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+#chat-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message {
+  padding: 8px 12px;
+  border-radius: 16px;
+  max-width: 80%;
+  word-wrap: break-word;
+}
+
+.message.bot {
+  background: #f1f1f1;
+  align-self: flex-start;
+}
+
+.message.user {
+  background: #327975;
+  color: white;
+  align-self: flex-end;
+}
+
+#chat-form {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+#chat-input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  border-bottom-left-radius: 12px;
+  outline: none;
+}
+
+#chat-form button {
+  background: #327975;
+  color: white;
+  border: none;
+  padding: 0 16px;
+  cursor: pointer;
+  border-bottom-right-radius: 12px;
+}
